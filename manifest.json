@@ -1,0 +1,1270 @@
+{
+  "profile": "browser-runtime-v1",
+  "assetCount": 84,
+  "sourceBytes": 55632225,
+  "runtimeBytes": 9100024,
+  "savedBytes": 46532201,
+  "reductionPercent": 83.6,
+  "assets": [
+    {
+      "file": "assets/runtime/terrain/base/coast.png",
+      "source": "assets/terrain/base/coast.png",
+      "sourceDigest": "d933feab800422a8",
+      "sourceSize": [
+        1516,
+        990
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 2062101,
+      "runtimeBytes": 582160
+    },
+    {
+      "file": "assets/runtime/terrain/base/hill.png",
+      "source": "assets/terrain/base/hill.png",
+      "sourceDigest": "226844db5effd395",
+      "sourceSize": [
+        925,
+        510
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 793465,
+      "runtimeBytes": 635479
+    },
+    {
+      "file": "assets/runtime/terrain/base/mountain.png",
+      "source": "assets/terrain/base/mountain.png",
+      "sourceDigest": "3b21bacb17f8cb9a",
+      "sourceSize": [
+        930,
+        585
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 820900,
+      "runtimeBytes": 595629
+    },
+    {
+      "file": "assets/runtime/terrain/base/plain.png",
+      "source": "assets/terrain/base/plain.png",
+      "sourceDigest": "dc0ff9c15505cb7c",
+      "sourceSize": [
+        1252,
+        865
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 1289895,
+      "runtimeBytes": 496514
+    },
+    {
+      "file": "assets/runtime/terrain/base/river.png",
+      "source": "assets/terrain/base/river.png",
+      "sourceDigest": "5b81e445caa511a3",
+      "sourceSize": [
+        1527,
+        994
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 2025801,
+      "runtimeBytes": 598686
+    },
+    {
+      "file": "assets/runtime/terrain/river/river-corner-east-north.png",
+      "source": "assets/terrain/river/river-corner-east-north.png",
+      "sourceDigest": "eef761fa52d8ba5f",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 61298,
+      "runtimeBytes": 84118
+    },
+    {
+      "file": "assets/runtime/terrain/river/river-corner-east-south.png",
+      "source": "assets/terrain/river/river-corner-east-south.png",
+      "sourceDigest": "35a5ab326b31d3cd",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 64908,
+      "runtimeBytes": 91653
+    },
+    {
+      "file": "assets/runtime/terrain/river/river-corner-west-north.png",
+      "source": "assets/terrain/river/river-corner-west-north.png",
+      "sourceDigest": "51dfd26e111949ff",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 65387,
+      "runtimeBytes": 90866
+    },
+    {
+      "file": "assets/runtime/terrain/river/river-corner-west-south.png",
+      "source": "assets/terrain/river/river-corner-west-south.png",
+      "sourceDigest": "531aebc2c3dd0282",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 62054,
+      "runtimeBytes": 84462
+    },
+    {
+      "file": "assets/runtime/terrain/river/river-mouth-east.png",
+      "source": "assets/terrain/river/river-mouth-east.png",
+      "sourceDigest": "5df190b9e55dadcb",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 76668,
+      "runtimeBytes": 108501
+    },
+    {
+      "file": "assets/runtime/terrain/river/river-mouth-west.png",
+      "source": "assets/terrain/river/river-mouth-west.png",
+      "sourceDigest": "21abbeba80e0d62c",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 76575,
+      "runtimeBytes": 109990
+    },
+    {
+      "file": "assets/runtime/terrain/river/river-source-east.png",
+      "source": "assets/terrain/river/river-source-east.png",
+      "sourceDigest": "da96b5e4d34b2bcb",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 53456,
+      "runtimeBytes": 69383
+    },
+    {
+      "file": "assets/runtime/terrain/river/river-source-north.png",
+      "source": "assets/terrain/river/river-source-north.png",
+      "sourceDigest": "306415f7f24ceddb",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 51411,
+      "runtimeBytes": 66206
+    },
+    {
+      "file": "assets/runtime/terrain/river/river-source-south.png",
+      "source": "assets/terrain/river/river-source-south.png",
+      "sourceDigest": "34a5d9ab171ab79f",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 51414,
+      "runtimeBytes": 67072
+    },
+    {
+      "file": "assets/runtime/terrain/river/river-source-west.png",
+      "source": "assets/terrain/river/river-source-west.png",
+      "sourceDigest": "b1788b20d040d116",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 52562,
+      "runtimeBytes": 67590
+    },
+    {
+      "file": "assets/runtime/terrain/river/river-straight-east-west.png",
+      "source": "assets/terrain/river/river-straight-east-west.png",
+      "sourceDigest": "75bcc8fccaaedc27",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 73793,
+      "runtimeBytes": 101996
+    },
+    {
+      "file": "assets/runtime/terrain/river/river-straight-north-south.png",
+      "source": "assets/terrain/river/river-straight-north-south.png",
+      "sourceDigest": "c4334c728dfc1e6e",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 70603,
+      "runtimeBytes": 98118
+    },
+    {
+      "file": "assets/runtime/terrain/coast/coast-estuary-left.png",
+      "source": "assets/terrain/coast/coast-estuary-left.png",
+      "sourceDigest": "87953b82fb62b0ef",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 178589,
+      "runtimeBytes": 105366
+    },
+    {
+      "file": "assets/runtime/terrain/coast/coast-estuary-right.png",
+      "source": "assets/terrain/coast/coast-estuary-right.png",
+      "sourceDigest": "96cfdee8f9fefc25",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 208846,
+      "runtimeBytes": 115469
+    },
+    {
+      "file": "assets/runtime/terrain/coast/coast-sea-a.png",
+      "source": "assets/terrain/coast/coast-sea-a.png",
+      "sourceDigest": "4949a10b43f811f3",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 463533,
+      "runtimeBytes": 198755
+    },
+    {
+      "file": "assets/runtime/terrain/coast/coast-sea-b.png",
+      "source": "assets/terrain/coast/coast-sea-b.png",
+      "sourceDigest": "7865fb705aaa57d4",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 459994,
+      "runtimeBytes": 196088
+    },
+    {
+      "file": "assets/runtime/terrain/coast/coast-shore-left-a.png",
+      "source": "assets/terrain/coast/coast-shore-left-a.png",
+      "sourceDigest": "6c97f097973a666a",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 325130,
+      "runtimeBytes": 145760
+    },
+    {
+      "file": "assets/runtime/terrain/coast/coast-shore-left-b.png",
+      "source": "assets/terrain/coast/coast-shore-left-b.png",
+      "sourceDigest": "3457d2e8e46ec120",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 355866,
+      "runtimeBytes": 154909
+    },
+    {
+      "file": "assets/runtime/terrain/coast/coast-shore-right-a.png",
+      "source": "assets/terrain/coast/coast-shore-right-a.png",
+      "sourceDigest": "045145bbfd8e7470",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 365965,
+      "runtimeBytes": 158101
+    },
+    {
+      "file": "assets/runtime/terrain/coast/coast-shore-right-b.png",
+      "source": "assets/terrain/coast/coast-shore-right-b.png",
+      "sourceDigest": "87cd1916d7d0e278",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "runtimeSize": [
+        768,
+        512
+      ],
+      "sourceBytes": 338452,
+      "runtimeBytes": 150848
+    },
+    {
+      "file": "assets/runtime/buildings/住宅區-3d-damaged.png",
+      "source": "assets/buildings/procedural-3d/住宅區-3d-damaged.png",
+      "sourceDigest": "cf2c273e53ee8825",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 79048,
+      "runtimeBytes": 66720
+    },
+    {
+      "file": "assets/runtime/buildings/住宅區-3d.png",
+      "source": "assets/buildings/procedural-3d/住宅區-3d.png",
+      "sourceDigest": "39db0644153b8a3e",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 77561,
+      "runtimeBytes": 65848
+    },
+    {
+      "file": "assets/runtime/buildings/住宅區-lv2-3d.png",
+      "source": "assets/buildings/procedural-3d/住宅區-lv2-3d.png",
+      "sourceDigest": "594ac70678a5a2bb",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 73279,
+      "runtimeBytes": 63589
+    },
+    {
+      "file": "assets/runtime/buildings/住宅區-lv3-3d.png",
+      "source": "assets/buildings/procedural-3d/住宅區-lv3-3d.png",
+      "sourceDigest": "d9aed67063bdbfed",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 72419,
+      "runtimeBytes": 65210
+    },
+    {
+      "file": "assets/runtime/buildings/商業區-3d-damaged.png",
+      "source": "assets/buildings/procedural-3d/商業區-3d-damaged.png",
+      "sourceDigest": "e8fb42d14f9dae58",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 51137,
+      "runtimeBytes": 49998
+    },
+    {
+      "file": "assets/runtime/buildings/商業區-3d.png",
+      "source": "assets/buildings/procedural-3d/商業區-3d.png",
+      "sourceDigest": "1c709e30453e90f7",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 47621,
+      "runtimeBytes": 47888
+    },
+    {
+      "file": "assets/runtime/buildings/商業區-lv2-3d.png",
+      "source": "assets/buildings/procedural-3d/商業區-lv2-3d.png",
+      "sourceDigest": "187829e2cf25f1e3",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 52017,
+      "runtimeBytes": 50511
+    },
+    {
+      "file": "assets/runtime/buildings/商業區-lv3-3d.png",
+      "source": "assets/buildings/procedural-3d/商業區-lv3-3d.png",
+      "sourceDigest": "e63d495dd73f819e",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 47013,
+      "runtimeBytes": 47427
+    },
+    {
+      "file": "assets/runtime/buildings/工業區-3d-damaged.png",
+      "source": "assets/buildings/procedural-3d/工業區-3d-damaged.png",
+      "sourceDigest": "39a8f927316cb91b",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 71721,
+      "runtimeBytes": 54715
+    },
+    {
+      "file": "assets/runtime/buildings/工業區-3d.png",
+      "source": "assets/buildings/procedural-3d/工業區-3d.png",
+      "sourceDigest": "09934f72a7b6b425",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 63116,
+      "runtimeBytes": 51752
+    },
+    {
+      "file": "assets/runtime/buildings/工業區-lv2-3d.png",
+      "source": "assets/buildings/procedural-3d/工業區-lv2-3d.png",
+      "sourceDigest": "294b7b83fc14971b",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 69455,
+      "runtimeBytes": 56802
+    },
+    {
+      "file": "assets/runtime/buildings/工業區-lv3-3d.png",
+      "source": "assets/buildings/procedural-3d/工業區-lv3-3d.png",
+      "sourceDigest": "540b14596483908e",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 78966,
+      "runtimeBytes": 58221
+    },
+    {
+      "file": "assets/runtime/buildings/擋土牆-3d-damaged.png",
+      "source": "assets/buildings/procedural-3d/擋土牆-3d-damaged.png",
+      "sourceDigest": "20171abda6fe2b11",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 142402,
+      "runtimeBytes": 107010
+    },
+    {
+      "file": "assets/runtime/buildings/擋土牆-3d.png",
+      "source": "assets/buildings/procedural-3d/擋土牆-3d.png",
+      "sourceDigest": "efd0b888ba49d7ae",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 149139,
+      "runtimeBytes": 108166
+    },
+    {
+      "file": "assets/runtime/buildings/殘破的地基-3d.png",
+      "source": "assets/buildings/procedural-3d/殘破的地基-3d.png",
+      "sourceDigest": "a8a99b378724f9a6",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 369098,
+      "runtimeBytes": 109642
+    },
+    {
+      "file": "assets/runtime/buildings/滯洪池-3d-damaged.png",
+      "source": "assets/buildings/procedural-3d/滯洪池-3d-damaged.png",
+      "sourceDigest": "797b4476a9dd7061",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 85921,
+      "runtimeBytes": 61523
+    },
+    {
+      "file": "assets/runtime/buildings/滯洪池-3d.png",
+      "source": "assets/buildings/procedural-3d/滯洪池-3d.png",
+      "sourceDigest": "23e645d5274408a4",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 90598,
+      "runtimeBytes": 62433
+    },
+    {
+      "file": "assets/runtime/buildings/生態保護區-3d-damaged.png",
+      "source": "assets/buildings/procedural-3d/生態保護區-3d-damaged.png",
+      "sourceDigest": "17604d15dc2bef99",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 110397,
+      "runtimeBytes": 70551
+    },
+    {
+      "file": "assets/runtime/buildings/生態保護區-3d.png",
+      "source": "assets/buildings/procedural-3d/生態保護區-3d.png",
+      "sourceDigest": "4e8a625a91a51e87",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 106438,
+      "runtimeBytes": 68804
+    },
+    {
+      "file": "assets/runtime/buildings/綠地公園-3d-damaged.png",
+      "source": "assets/buildings/procedural-3d/綠地公園-3d-damaged.png",
+      "sourceDigest": "8b930b3eadfb89db",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 90860,
+      "runtimeBytes": 64833
+    },
+    {
+      "file": "assets/runtime/buildings/綠地公園-3d.png",
+      "source": "assets/buildings/procedural-3d/綠地公園-3d.png",
+      "sourceDigest": "8da58a8e1e1463a6",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 89314,
+      "runtimeBytes": 64090
+    },
+    {
+      "file": "assets/runtime/buildings/觀光區-3d-damaged.png",
+      "source": "assets/buildings/procedural-3d/觀光區-3d-damaged.png",
+      "sourceDigest": "ce44430bca01cfb1",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 89969,
+      "runtimeBytes": 74573
+    },
+    {
+      "file": "assets/runtime/buildings/觀光區-3d.png",
+      "source": "assets/buildings/procedural-3d/觀光區-3d.png",
+      "sourceDigest": "993151c8e9c6e89b",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 87468,
+      "runtimeBytes": 73798
+    },
+    {
+      "file": "assets/runtime/buildings/觀光區-lv2-3d.png",
+      "source": "assets/buildings/procedural-3d/觀光區-lv2-3d.png",
+      "sourceDigest": "6cc0dcc01d39f4fc",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 90502,
+      "runtimeBytes": 75863
+    },
+    {
+      "file": "assets/runtime/buildings/觀光區-lv3-3d.png",
+      "source": "assets/buildings/procedural-3d/觀光區-lv3-3d.png",
+      "sourceDigest": "672d72678a91676f",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 89325,
+      "runtimeBytes": 76500
+    },
+    {
+      "file": "assets/runtime/buildings/避難中心-3d-damaged.png",
+      "source": "assets/buildings/procedural-3d/避難中心-3d-damaged.png",
+      "sourceDigest": "2d179328d3f74695",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 84042,
+      "runtimeBytes": 86016
+    },
+    {
+      "file": "assets/runtime/buildings/避難中心-3d.png",
+      "source": "assets/buildings/procedural-3d/避難中心-3d.png",
+      "sourceDigest": "a554563aa3a3cedf",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 82131,
+      "runtimeBytes": 86820
+    },
+    {
+      "file": "assets/runtime/buildings/防災監測站-3d-damaged.png",
+      "source": "assets/buildings/procedural-3d/防災監測站-3d-damaged.png",
+      "sourceDigest": "e6394112671cfe0b",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 76887,
+      "runtimeBytes": 61809
+    },
+    {
+      "file": "assets/runtime/buildings/防災監測站-3d.png",
+      "source": "assets/buildings/procedural-3d/防災監測站-3d.png",
+      "sourceDigest": "d0cb6fd2eec8ad69",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "runtimeSize": [
+        512,
+        384
+      ],
+      "sourceBytes": 74985,
+      "runtimeBytes": 58902
+    },
+    {
+      "file": "assets/runtime/portraits/story/citizen-representative-disappointed.png",
+      "source": "assets/portraits/story/citizen-representative-disappointed.png",
+      "sourceDigest": "7cf8420173642b7e",
+      "sourceSize": [
+        1024,
+        1536
+      ],
+      "runtimeSize": [
+        384,
+        576
+      ],
+      "sourceBytes": 913339,
+      "runtimeBytes": 122072
+    },
+    {
+      "file": "assets/runtime/portraits/story/citizen-representative-hopeful.png",
+      "source": "assets/portraits/story/citizen-representative-hopeful.png",
+      "sourceDigest": "807cfc6c802b454f",
+      "sourceSize": [
+        1024,
+        1536
+      ],
+      "runtimeSize": [
+        384,
+        576
+      ],
+      "sourceBytes": 923821,
+      "runtimeBytes": 124465
+    },
+    {
+      "file": "assets/runtime/portraits/story/citizen-representative-worried.png",
+      "source": "assets/portraits/story/citizen-representative-worried.png",
+      "sourceDigest": "869e194ea17f69b9",
+      "sourceSize": [
+        1024,
+        1536
+      ],
+      "runtimeSize": [
+        384,
+        576
+      ],
+      "sourceBytes": 916102,
+      "runtimeBytes": 123027
+    },
+    {
+      "file": "assets/runtime/portraits/story/citizen-representative.png",
+      "source": "assets/portraits/story/citizen-representative.png",
+      "sourceDigest": "3a84aef4685dda19",
+      "sourceSize": [
+        1024,
+        1536
+      ],
+      "runtimeSize": [
+        384,
+        576
+      ],
+      "sourceBytes": 983754,
+      "runtimeBytes": 127254
+    },
+    {
+      "file": "assets/runtime/portraits/story/construction-advisers-cautious.png",
+      "source": "assets/portraits/story/construction-advisers-cautious.png",
+      "sourceDigest": "8781e02f1fabf5d6",
+      "sourceSize": [
+        1024,
+        1536
+      ],
+      "runtimeSize": [
+        384,
+        576
+      ],
+      "sourceBytes": 1338767,
+      "runtimeBytes": 191902
+    },
+    {
+      "file": "assets/runtime/portraits/story/construction-advisers-energetic.png",
+      "source": "assets/portraits/story/construction-advisers-energetic.png",
+      "sourceDigest": "6aec546000aa8519",
+      "sourceSize": [
+        1024,
+        1536
+      ],
+      "runtimeSize": [
+        384,
+        576
+      ],
+      "sourceBytes": 1395634,
+      "runtimeBytes": 189919
+    },
+    {
+      "file": "assets/runtime/portraits/story/geology-advisers-alert.png",
+      "source": "assets/portraits/story/geology-advisers-alert.png",
+      "sourceDigest": "7aee91d4264d9217",
+      "sourceSize": [
+        1024,
+        1536
+      ],
+      "runtimeSize": [
+        384,
+        576
+      ],
+      "sourceBytes": 1685432,
+      "runtimeBytes": 218023
+    },
+    {
+      "file": "assets/runtime/portraits/story/geology-advisers-reassured.png",
+      "source": "assets/portraits/story/geology-advisers-reassured.png",
+      "sourceDigest": "eff22e016d213138",
+      "sourceSize": [
+        1024,
+        1536
+      ],
+      "runtimeSize": [
+        384,
+        576
+      ],
+      "sourceBytes": 1543113,
+      "runtimeBytes": 209176
+    },
+    {
+      "file": "assets/runtime/portraits/story/weather-bureau-alert.png",
+      "source": "assets/portraits/story/weather-bureau-alert.png",
+      "sourceDigest": "92b0d1f2684eb0bd",
+      "sourceSize": [
+        1024,
+        1536
+      ],
+      "runtimeSize": [
+        384,
+        576
+      ],
+      "sourceBytes": 1017934,
+      "runtimeBytes": 132276
+    },
+    {
+      "file": "assets/runtime/ui/badges/badge-all-disaster-protection.png",
+      "source": "assets/ui/badges/badge-all-disaster-protection.png",
+      "sourceDigest": "97491a79c40e4e89",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1797011,
+      "runtimeBytes": 21600
+    },
+    {
+      "file": "assets/runtime/ui/badges/badge-building-damage-down.png",
+      "source": "assets/ui/badges/badge-building-damage-down.png",
+      "sourceDigest": "e7ed62d61cd8a609",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1454278,
+      "runtimeBytes": 8002
+    },
+    {
+      "file": "assets/runtime/ui/badges/badge-earthquake-protection.png",
+      "source": "assets/ui/badges/badge-earthquake-protection.png",
+      "sourceDigest": "d45bcd6a5490a782",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1529644,
+      "runtimeBytes": 12110
+    },
+    {
+      "file": "assets/runtime/ui/badges/badge-flood-protection.png",
+      "source": "assets/ui/badges/badge-flood-protection.png",
+      "sourceDigest": "8cb049aec252073d",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1326382,
+      "runtimeBytes": 28206
+    },
+    {
+      "file": "assets/runtime/ui/badges/badge-landslide-protection.png",
+      "source": "assets/ui/badges/badge-landslide-protection.png",
+      "sourceDigest": "e94e92fdd807256c",
+      "sourceSize": [
+        1030,
+        1041
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1341881,
+      "runtimeBytes": 33707
+    },
+    {
+      "file": "assets/runtime/ui/badges/badge-occurrence-down.png",
+      "source": "assets/ui/badges/badge-occurrence-down.png",
+      "sourceDigest": "63b49d894c6c0f4b",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1444057,
+      "runtimeBytes": 6647
+    },
+    {
+      "file": "assets/runtime/ui/badges/badge-population-protection.png",
+      "source": "assets/ui/badges/badge-population-protection.png",
+      "sourceDigest": "a0eea90e2250f816",
+      "sourceSize": [
+        869,
+        903
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 886142,
+      "runtimeBytes": 28527
+    },
+    {
+      "file": "assets/runtime/ui/badges/badge-satisfaction-protection.png",
+      "source": "assets/ui/badges/badge-satisfaction-protection.png",
+      "sourceDigest": "dfb9a5fc7d0de0d3",
+      "sourceSize": [
+        854,
+        889
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 857285,
+      "runtimeBytes": 28644
+    },
+    {
+      "file": "assets/runtime/ui/badges/badge-typhoon-protection.png",
+      "source": "assets/ui/badges/badge-typhoon-protection.png",
+      "sourceDigest": "fe47478407571162",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1524362,
+      "runtimeBytes": 11633
+    },
+    {
+      "file": "assets/runtime/ui/badges/badge-warning.png",
+      "source": "assets/ui/badges/badge-warning.png",
+      "sourceDigest": "2c7219ed4723afff",
+      "sourceSize": [
+        995,
+        1037
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1131557,
+      "runtimeBytes": 28197
+    },
+    {
+      "file": "assets/runtime/ui/badges/人口下降徽章.png",
+      "source": "assets/ui/badges/人口下降徽章.png",
+      "sourceDigest": "a43f64201daad471",
+      "sourceSize": [
+        965,
+        979
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1361690,
+      "runtimeBytes": 34877
+    },
+    {
+      "file": "assets/runtime/ui/badges/人口徽章.png",
+      "source": "assets/ui/badges/人口徽章.png",
+      "sourceDigest": "c02a08659e4c83c3",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1659307,
+      "runtimeBytes": 17932
+    },
+    {
+      "file": "assets/runtime/ui/badges/安全下降徽章.png",
+      "source": "assets/ui/badges/安全下降徽章.png",
+      "sourceDigest": "5c3de6b266cd52fd",
+      "sourceSize": [
+        1004,
+        1013
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1511799,
+      "runtimeBytes": 35745
+    },
+    {
+      "file": "assets/runtime/ui/badges/安全徽章.png",
+      "source": "assets/ui/badges/安全徽章.png",
+      "sourceDigest": "02134e35fc179dc7",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1707272,
+      "runtimeBytes": 18658
+    },
+    {
+      "file": "assets/runtime/ui/badges/滿意度下降徽章.png",
+      "source": "assets/ui/badges/滿意度下降徽章.png",
+      "sourceDigest": "2e14af2eaee911dc",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 2005426,
+      "runtimeBytes": 29438
+    },
+    {
+      "file": "assets/runtime/ui/badges/滿意度徽章.png",
+      "source": "assets/ui/badges/滿意度徽章.png",
+      "sourceDigest": "ad0b915d33d8ff09",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1637818,
+      "runtimeBytes": 17189
+    },
+    {
+      "file": "assets/runtime/ui/badges/環境下降徽章.png",
+      "source": "assets/ui/badges/環境下降徽章.png",
+      "sourceDigest": "70242d4d00f35b47",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 2056626,
+      "runtimeBytes": 29371
+    },
+    {
+      "file": "assets/runtime/ui/badges/環境徽章.png",
+      "source": "assets/ui/badges/環境徽章.png",
+      "sourceDigest": "1f68bdda01958a6b",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1673964,
+      "runtimeBytes": 17818
+    },
+    {
+      "file": "assets/runtime/ui/badges/財政下降徽章.png",
+      "source": "assets/ui/badges/財政下降徽章.png",
+      "sourceDigest": "6d4b47b47ef314c1",
+      "sourceSize": [
+        954,
+        979
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1486996,
+      "runtimeBytes": 35388
+    },
+    {
+      "file": "assets/runtime/ui/badges/財政徽章.png",
+      "source": "assets/ui/badges/財政徽章.png",
+      "sourceDigest": "d0a412c3deba391f",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1660032,
+      "runtimeBytes": 17803
+    },
+    {
+      "file": "assets/runtime/ui/badges/通用負面徽章.png",
+      "source": "assets/ui/badges/通用負面徽章.png",
+      "sourceDigest": "d1274f05e59ea419",
+      "sourceSize": [
+        1029,
+        1032
+      ],
+      "runtimeSize": [
+        128,
+        128
+      ],
+      "sourceBytes": 1719305,
+      "runtimeBytes": 36685
+    }
+  ]
+}
