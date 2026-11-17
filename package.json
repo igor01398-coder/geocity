@@ -1,0 +1,24 @@
+{
+  "name": "read-land-classroom-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve:test": "node scripts/serve-test.mjs 4173",
+    "build:single": "node scripts/build-single.mjs",
+    "test:assets": "node scripts/check-asset-paths.mjs",
+    "test:syntax": "node --check web/game-rules.js && node --check web/research-metrics.js && node --check web/app.js",
+    "test:unit": "node --test tests/*.test.mjs",
+    "test:sync": "node scripts/check-rules-sync.mjs",
+    "test:e2e": "playwright test",
+    "simulate:strategies": "node scripts/simulate-strategies.mjs",
+    "assets:art-direction": "node asset-pipeline/img2threejs/shared/build-art-direction-comparison.mjs",
+    "assets:render-illustrated-buildings": "node asset-pipeline/img2threejs/shared/render-art-direction-assets.mjs",
+    "assets:render-harmonized-portraits": "node asset-pipeline/portraits/render-harmonized-portraits.mjs",
+    "assets:runtime": "python3 scripts/build-runtime-assets.py",
+    "assets:review": "node asset-pipeline/img2threejs/shared/build-size-gallery.mjs && node asset-pipeline/img2threejs/shared/build-damage-comparison.mjs && node asset-pipeline/img2threejs/shared/build-upgrade-gallery.mjs && npm run assets:art-direction",
+    "test:all": "npm run test:syntax && npm run test:assets && npm run test:unit && npm run build:single && npm run test:sync && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1"
+  }
+}
