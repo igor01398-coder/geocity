@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>讀地 Web Alpha</title>
+  <link rel="stylesheet" href="./styles.css?v=20261117-disaster-learning-typhoon-097">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="topbar" aria-label="城市狀態">
+      <div class="brand">
+        <div class="brand-copy">
+          <strong>讀地</strong>
+          <span>Web Alpha｜市政介面版</span>
+        </div>
+        <button id="musicMenuToggle" class="music-menu-toggle" type="button" aria-label="開啟聲音與顯示設定" aria-expanded="false" aria-controls="musicPanel" title="聲音與顯示設定">
+          <span class="music-speaker-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="stat turn-stat"><span class="stat-label"><span id="seasonIcon" class="metric-icon simple-icon season-icon season-icon-spring" aria-hidden="true"><span class="icon-glyph"></span></span>年份季節</span><strong id="turn">第 1 年｜春</strong></div>
+      <div class="city-stats-strip" role="group" aria-label="主計處管理的城市數值">
+        <strong class="city-stats-heading">主計處</strong>
+        <div class="stat progress-stat" data-stat="money"><span class="stat-label"><span class="metric-icon coin-icon" aria-hidden="true">$</span>金幣<button class="metric-help-button" type="button" data-metric-help="money" aria-label="查看金幣增減說明" aria-describedby="metricHelpTooltip">?</button></span><div class="stat-value-row"><strong id="money">30</strong><span id="moneyDelta" class="stat-delta" aria-hidden="true" hidden></span></div><div class="stat-bar" role="progressbar" tabindex="0" data-label="金幣" aria-label="金幣" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" title="金幣：30／100（範圍 0～100）"><i id="moneyBar"></i></div></div>
+        <div class="stat progress-stat" data-stat="fiscal"><span class="stat-label"><span class="metric-icon simple-icon fiscal-icon" aria-hidden="true"><span class="icon-glyph"></span></span>財政<button class="metric-help-button" type="button" data-metric-help="fiscal" aria-label="查看財政增減說明" aria-describedby="metricHelpTooltip">?</button></span><div class="stat-value-row"><strong id="fiscal">50</strong><span id="fiscalDelta" class="stat-delta" aria-hidden="true" hidden></span><span id="fiscalWarning" class="stat-warning" role="status" aria-live="polite" hidden></span></div><div class="stat-bar" role="progressbar" tabindex="0" data-label="財政" aria-label="財政" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" title="財政：50／100（範圍 0～100）"><i id="fiscalBar"></i></div></div>
+        <div class="stat progress-stat" data-stat="population"><span class="stat-label"><span class="metric-icon simple-icon population-icon" aria-hidden="true"><span class="icon-glyph"></span></span>人口<button class="metric-help-button" type="button" data-metric-help="population" aria-label="查看人口增減說明" aria-describedby="metricHelpTooltip">?</button></span><div class="stat-value-row"><strong id="population">50</strong><span id="populationDelta" class="stat-delta" aria-hidden="true" hidden></span><span id="populationWarning" class="stat-warning" role="status" aria-live="polite" hidden></span></div><div class="stat-bar" role="progressbar" tabindex="0" data-label="人口" aria-label="人口" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" title="人口：50／100（範圍 0～100）"><i id="populationBar"></i></div></div>
+        <div class="stat progress-stat" data-stat="safety"><span class="stat-label"><span class="metric-icon simple-icon safety-icon" aria-hidden="true"><span class="icon-glyph"></span></span>安全<button class="metric-help-button" type="button" data-metric-help="safety" aria-label="查看安全增減說明" aria-describedby="metricHelpTooltip">?</button></span><div class="stat-value-row"><strong id="safety">50</strong><span id="safetyDelta" class="stat-delta" aria-hidden="true" hidden></span><span id="safetyWarning" class="stat-warning" role="status" aria-live="polite" hidden></span></div><div class="stat-bar" role="progressbar" tabindex="0" data-label="安全" aria-label="安全" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" title="安全：50／100（範圍 0～100）"><i id="safetyBar"></i></div></div>
+        <div class="stat progress-stat" data-stat="environment"><span class="stat-label"><span class="metric-icon simple-icon environment-icon" aria-hidden="true"><span class="icon-glyph"></span></span>生態<button class="metric-help-button" type="button" data-metric-help="environment" aria-label="查看生態值增減說明" aria-describedby="metricHelpTooltip">?</button></span><div class="stat-value-row"><strong id="environment">60</strong><span id="environmentDelta" class="stat-delta" aria-hidden="true" hidden></span><span id="environmentWarning" class="stat-warning" role="status" aria-live="polite" hidden></span><span id="environmentCrisisStatus" class="environment-crisis-status" role="status" aria-live="polite" hidden></span></div><div class="stat-bar" role="progressbar" tabindex="0" data-label="生態值" aria-label="生態值" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" title="生態值：60／100（範圍 0～100）｜危機門檻 10"><i id="environmentBar"></i><b class="danger-threshold" style="left: 10%" title="生態危機門檻：低於 10"></b></div></div>
+        <div class="stat progress-stat target-stat" data-stat="satisfaction"><span class="stat-label"><span class="metric-icon simple-icon satisfaction-icon" aria-hidden="true"><span class="icon-glyph"></span></span>滿意<button class="metric-help-button" type="button" data-metric-help="satisfaction" aria-label="查看滿意度增減說明" aria-describedby="metricHelpTooltip">?</button></span><div class="stat-value-row"><strong id="satisfaction">50</strong><span id="satisfactionDelta" class="stat-delta" aria-hidden="true" hidden></span></div><div class="stat-bar" role="progressbar" tabindex="0" data-label="滿意" aria-label="滿意" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" title="滿意：50／100（範圍 0～100）｜勝利目標 80"><i id="satisfactionBar"></i><b style="left: 80%" title="勝利目標：80"></b></div></div>
+      </div>
+    </section>
+
+    <section id="musicPanel" class="music-panel" aria-label="聲音與顯示設定" hidden>
+      <header><strong>聲音與顯示</strong><span id="musicStatus" role="status" aria-live="polite">音樂尚未播放</span></header>
+      <button id="musicPlaybackToggle" class="music-playback-toggle" type="button" aria-pressed="false">
+        <span class="music-play-icon" aria-hidden="true"></span><span id="musicPlaybackLabel">播放音樂</span>
+      </button>
+      <label class="music-volume-control" for="musicVolume">
+        <span>音量</span><output id="musicVolumeValue" for="musicVolume">20％</output>
+        <input id="musicVolume" type="range" min="0" max="100" step="1" value="20" aria-label="背景音樂音量">
+      </label>
+      <label class="dialogue-setting-control" for="dialogueTypewriterToggle">
+        <span class="dialogue-setting-icon dialogue-typewriter-icon" aria-hidden="true">字</span>
+        <span class="dialogue-setting-copy"><strong>對話逐字顯示</strong><small>點一下可立即顯示全文</small></span>
+        <input id="dialogueTypewriterToggle" type="checkbox" checked>
+        <span class="setting-toggle-switch" aria-hidden="true"></span>
+      </label>
+      <label class="dialogue-speed-control" for="dialogueTypewriterSpeed">
+        <span>對話速度</span>
+        <select id="dialogueTypewriterSpeed" aria-label="RPG 對話顯示與自動換句速度">
+          <option value="slow">慢</option>
+          <option value="normal" selected>標準</option>
+          <option value="fast">快</option>
+        </select>
+      </label>
+      <label class="dialogue-setting-control" for="dialogueAutoPlayToggle">
+        <span class="dialogue-setting-icon dialogue-autoplay-icon" aria-hidden="true"></span>
+        <span class="dialogue-setting-copy"><strong>自動播放對話</strong><small>純台詞結束後自動換句</small></span>
+        <input id="dialogueAutoPlayToggle" type="checkbox">
+        <span class="setting-toggle-switch" aria-hidden="true"></span>
+      </label>
+      <label class="dialogue-setting-control dialogue-sound-control" for="dialogueTypingSoundToggle">
+        <span class="dialogue-setting-icon dialogue-sound-icon" aria-hidden="true"><i></i></span>
+        <span class="dialogue-setting-copy"><strong>文字提示音</strong><small>背景音樂開啟時播放</small></span>
+        <input id="dialogueTypingSoundToggle" type="checkbox" checked>
+        <span class="setting-toggle-switch" aria-hidden="true"></span>
+      </label>
+      <label class="population-motion-control" for="populationMotionToggle">
+        <span class="population-motion-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="population-motion-copy"><strong>城市活動動畫</strong><small>在地圖顯示市民活動</small></span>
+        <input id="populationMotionToggle" type="checkbox" checked>
+        <span class="population-motion-switch" aria-hidden="true"></span>
+      </label>
+    </section>
+
+    <section class="play-area municipal-workspace">
+      <aside class="bureau-column" aria-label="市府局處服務面板">
+        <button id="desktopLeftSidebarToggle" class="desktop-sidebar-toggle desktop-sidebar-toggle-left" type="button" aria-expanded="true" aria-controls="desktopLeftSidebarContent" aria-label="收合左側局處欄" title="收合左側局處欄"><span aria-hidden="true"></span></button>
+        <nav class="desktop-sidebar-rail desktop-sidebar-rail-left" aria-label="左側局處快速入口">
+          <button type="button" data-desktop-panel="works" aria-label="展開工務局"><span class="workspace-nav-icon icon-works" aria-hidden="true"></span><small>工務局</small></button>
+          <button type="button" data-desktop-panel="development" aria-label="展開都市發展局"><span class="workspace-nav-icon icon-development" aria-hidden="true"></span><small>都發局</small></button>
+        </nav>
+        <div id="desktopLeftSidebarContent" class="desktop-sidebar-content desktop-left-sidebar-content">
+        <article class="company-card geology-card" data-workspace-panel="works">
+          <div class="company-content">
+            <header class="company-header">
+              <h2 class="bureau-title bureau-heading-surface"><span class="bureau-title-label">工務局</span><button class="bureau-help-button" type="button" data-bureau-help="works" aria-label="查看工務局職掌說明" aria-describedby="metricHelpTooltip">?</button></h2>
+              <div class="works-tabs" role="tablist" aria-label="工務局服務">
+                <button id="worksSurveyTab" type="button" role="tab" aria-selected="true" aria-controls="surveyButtons" tabindex="0">探勘</button>
+                <button id="worksEngineeringTab" type="button" role="tab" aria-selected="false" aria-controls="worksToolButtons" tabindex="-1">工程</button>
+              </div>
+              <button id="geologyInfoToggle" class="geology-info-toggle" type="button" aria-expanded="false" aria-controls="geologyInfoDrawer">
+                <span class="geology-info-toggle-icon" aria-hidden="true"></span>
+                <span><strong>地塊情報</strong><small id="geologyInfoToggleMeta">未選取</small></span>
+              </button>
+            </header>
+            <div class="geology-service-stage">
+              <div id="surveyButtons" class="service-grid survey-grid" role="tabpanel" aria-labelledby="worksSurveyTab"></div>
+              <div id="worksToolButtons" class="service-grid works-tool-grid" role="tabpanel" aria-labelledby="worksEngineeringTab" hidden></div>
+              <aside id="geologyInfoDrawer" class="geology-info-drawer" aria-label="地塊地質情報" aria-live="polite" aria-hidden="true" hidden>
+                <header>
+                  <span class="geology-info-mark" aria-hidden="true"></span>
+                  <span><small>地質探勘報告</small><strong id="geologyInfoTitle">尚未選取地塊</strong></span>
+                  <button id="geologyInfoClose" type="button" aria-label="收合地塊情報" title="收合地塊情報">×</button>
+                </header>
+                <div id="geologyInfoContent" class="geology-info-content"></div>
+              </aside>
+            </div>
+          </div>
+        </article>
+
+        <article class="company-card construction-card" data-workspace-panel="development">
+          <div class="company-content">
+            <header class="company-header">
+              <h2 class="bureau-title bureau-heading-surface"><span class="bureau-title-label">都市發展局</span><button class="bureau-help-button" type="button" data-bureau-help="development" aria-label="查看都市發展局職掌說明" aria-describedby="metricHelpTooltip">?</button></h2>
+            </header>
+            <div class="build-table-header" role="row" aria-label="建築數值排序表頭">
+              <span class="build-table-building-header" role="columnheader" aria-sort="none">
+                <button type="button" class="build-table-sort-button" data-build-sort="default" aria-label="恢復建築原始順序">
+                  <span>建築</span><span class="build-sort-direction" aria-hidden="true"></span>
+                </button>
+              </span>
+              <span class="build-table-cost-header" role="columnheader" aria-sort="none">
+                <button type="button" class="build-table-sort-button" data-build-sort="cost" aria-label="依成本排序">
+                  <span class="metric-icon simple-icon coin-icon" aria-hidden="true"><span class="icon-glyph"></span></span><small>成本</small><span class="build-sort-direction" aria-hidden="true"></span>
+                </button>
+              </span>
+              <span class="build-table-metric-headers">
+                <span class="build-table-metric-header" data-metric="fiscal" role="columnheader" aria-sort="none"><button type="button" class="build-table-sort-button" data-build-sort="fiscal" aria-label="依財政效果排序"><span class="metric-icon simple-icon fiscal-icon" aria-hidden="true"><span class="icon-glyph"></span></span><small>財政</small><span class="build-sort-direction" aria-hidden="true"></span></button></span>
+                <span class="build-table-metric-header" data-metric="population" role="columnheader" aria-sort="none"><button type="button" class="build-table-sort-button" data-build-sort="population" aria-label="依人口效果排序"><span class="metric-icon simple-icon population-icon" aria-hidden="true"><span class="icon-glyph"></span></span><small>人口</small><span class="build-sort-direction" aria-hidden="true"></span></button></span>
+                <span class="build-table-metric-header" data-metric="safety" role="columnheader" aria-sort="none"><button type="button" class="build-table-sort-button" data-build-sort="safety" aria-label="依安全效果排序"><span class="metric-icon simple-icon safety-icon" aria-hidden="true"><span class="icon-glyph"></span></span><small>安全</small><span class="build-sort-direction" aria-hidden="true"></span></button></span>
+                <span class="build-table-metric-header" data-metric="environment" role="columnheader" aria-sort="none"><button type="button" class="build-table-sort-button" data-build-sort="environment" aria-label="依生態效果排序"><span class="metric-icon simple-icon environment-icon" aria-hidden="true"><span class="icon-glyph"></span></span><small>生態</small><span class="build-sort-direction" aria-hidden="true"></span></button></span>
+                <span class="build-table-metric-header" data-metric="satisfaction" role="columnheader" aria-sort="none"><button type="button" class="build-table-sort-button" data-build-sort="satisfaction" aria-label="依滿意效果排序"><span class="metric-icon simple-icon satisfaction-icon" aria-hidden="true"><span class="icon-glyph"></span></span><small>滿意</small><span class="build-sort-direction" aria-hidden="true"></span></button></span>
+              </span>
+            </div>
+            <div id="buildButtons" class="service-grid"></div>
+          </div>
+        </article>
+        </div>
+      </aside>
+
+      <div class="map-stage">
+        <div class="map-controls" aria-label="地圖工具列">
+          <div class="map-zoom-controls" role="group" aria-label="地圖縮放控制">
+            <button id="zoomOut" type="button" aria-label="縮小地圖">−</button>
+            <input id="zoomRange" type="range" min="55" max="125" value="75" aria-label="地圖縮放比例">
+            <button id="zoomIn" type="button" aria-label="放大地圖">＋</button>
+            <button id="zoomReset" type="button">適中</button>
+            <span id="zoomLabel">75%</span>
+          </div>
+          <div class="map-settings-control">
+            <button id="mapSettingsToggle" class="map-settings-toggle" type="button" aria-expanded="false" aria-controls="mapSettingsMenu" aria-label="開啟遊戲設定" title="遊戲設定">
+              <span class="map-settings-gear" aria-hidden="true">⚙</span>
+            </button>
+            <section id="mapSettingsMenu" class="map-settings-menu" role="menu" aria-label="遊戲設定" hidden>
+              <header><strong>遊戲設定</strong><button id="mapSettingsClose" type="button" aria-label="關閉遊戲設定">×</button></header>
+              <div class="map-settings-list">
+                <div class="map-settings-layer-group">
+                  <button id="hazardLayerToggle" class="map-settings-item hazard-layer-toggle" type="button" role="menuitem" aria-expanded="false" aria-controls="hazardLayerMenu" aria-label="風險圖層，目前關閉">
+                    <span class="hazard-layer-icon hazard-layer-icon-none" aria-hidden="true"></span>
+                    <span id="hazardLayerLabel">圖層</span>
+                    <span id="hazardLayerDot" class="hazard-layer-dot" aria-hidden="true" hidden></span>
+                  </button>
+                  <div id="hazardLayerMenu" class="hazard-layer-menu" role="menu" aria-label="選擇風險圖層" hidden>
+                    <div class="hazard-layer-options">
+                      <button type="button" role="menuitemradio" aria-checked="true" data-hazard-layer="none"><span class="hazard-option-icon hazard-layer-icon-none" aria-hidden="true"></span><span>關閉圖層</span></button>
+                      <button type="button" role="menuitemradio" aria-checked="false" data-hazard-layer="landslide"><span class="hazard-option-icon hazard-layer-icon-landslide" aria-hidden="true"></span><span>土石流潛勢</span></button>
+                      <button type="button" role="menuitemradio" aria-checked="false" data-hazard-layer="flood"><span class="hazard-option-icon hazard-layer-icon-flood" aria-hidden="true"></span><span>淹水</span></button>
+                      <button type="button" role="menuitemradio" aria-checked="false" data-hazard-layer="fault"><span class="hazard-option-icon hazard-layer-icon-fault" aria-hidden="true"></span><span>斷層</span></button>
+                      <button type="button" role="menuitemradio" aria-checked="false" data-hazard-layer="liquefaction"><span class="hazard-option-icon hazard-layer-icon-liquefaction" aria-hidden="true"></span><span>液化</span></button>
+                      <button type="button" role="menuitemradio" aria-checked="false" data-hazard-layer="stormSurge"><span class="hazard-option-icon hazard-layer-icon-storm-surge" aria-hidden="true"></span><span>暴潮</span></button>
+                    </div>
+                    <div class="hazard-layer-legend" aria-label="風險色階">
+                      <span><i class="risk-low" aria-hidden="true"></i>低 0～29％</span>
+                      <span><i class="risk-medium" aria-hidden="true"></i>中 30～59％</span>
+                      <span><i class="risk-high" aria-hidden="true"></i>高 60～100％</span>
+                    </div>
+                  </div>
+                </div>
+                <button id="mapSettingsResearch" class="map-settings-item" type="button" role="menuitem" aria-controls="researchDataPanel"><span class="map-settings-item-icon settings-icon-research" aria-hidden="true"></span><span>研究紀錄</span></button>
+                <button id="saveGameButton" class="map-settings-item" type="button" role="menuitem"><span class="map-settings-item-icon settings-icon-save" aria-hidden="true"></span><span>儲存進度</span></button>
+                <button id="continueGame" class="map-settings-item" type="button" role="menuitem" hidden><span class="map-settings-item-icon settings-icon-load" aria-hidden="true"></span><span>載入存檔</span></button>
+                <button id="restartGame" class="map-settings-item" type="button" role="menuitem"><span class="map-settings-item-icon settings-icon-restart" aria-hidden="true"></span><span>重新開始</span></button>
+                <button id="municipalInfoToggle" class="map-settings-item municipal-info-toggle" type="button" role="menuitem" aria-expanded="false" aria-controls="municipalInfoDrawer" aria-label="開啟市政資訊：結算與維護費"><span class="municipal-info-toggle-icon" aria-hidden="true"></span><span>市政資訊</span></button>
+              </div>
+            </section>
+          </div>
+        </div>
+        <canvas id="game" width="1280" height="760" tabindex="0" aria-label="等角城市地圖；放大後可拖曳或使用方向鍵移動" aria-describedby="mapTooltip"></canvas>
+        <div id="mapTooltip" class="map-tooltip" role="tooltip" aria-hidden="true"></div>
+        <aside id="mapActionGuide" class="map-action-guide" aria-live="polite" aria-hidden="true" hidden>
+          <span class="map-action-guide-icon" aria-hidden="true"></span>
+          <span class="map-action-guide-copy"><strong id="mapActionGuideTitle"></strong><small id="mapActionGuideMeta"></small></span>
+          <button id="cancelMapTool" type="button" aria-label="取消目前工具">取消</button>
+        </aside>
+      </div>
+
+      <section id="contextDialoguePanel" class="context-dialogue-panel rpg-dialogue-panel" aria-label="RPG 市府對話" aria-live="polite">
+        <section id="disasterLearningPanel" class="disaster-learning-panel" aria-live="polite" hidden>
+          <button id="disasterLearningResume" class="disaster-learning-resume" type="button" hidden>
+            <span aria-hidden="true">!</span><strong>返回市民回報</strong><small id="disasterLearningResumeMeta"></small>
+          </button>
+          <div id="disasterLearningContent" class="disaster-learning-content">
+            <div class="disaster-learning-portrait" aria-hidden="true"><img id="disasterLearningPortrait" alt=""></div>
+            <div class="disaster-learning-copy">
+              <div class="disaster-learning-meta"><span><strong id="disasterLearningRole">市民代表</strong><small id="disasterLearningUnit">市民意見</small></span><b id="disasterLearningProgress">1／4</b></div>
+              <h3 id="disasterLearningTitle">市民回報</h3>
+              <p id="disasterLearningPrompt"></p>
+              <p id="disasterLearningEvidence" class="disaster-learning-evidence" hidden></p>
+              <div id="disasterLearningChoices" class="disaster-learning-choices" role="group" aria-label="回答選項"></div>
+              <label id="disasterLearningTextField" class="disaster-learning-text-field" hidden><span id="disasterLearningTextLabel">補充想法</span><input id="disasterLearningText" type="text" maxlength="120" autocomplete="off"></label>
+              <div class="disaster-learning-actions">
+                <button id="disasterLearningLater" type="button">稍後處理</button>
+                <button id="disasterLearningSkip" type="button">跳過</button>
+                <button id="disasterLearningMap" type="button" hidden>查看地圖</button>
+                <button id="disasterLearningContinue" class="primary-action" type="button">繼續</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="contextRpgDialogue" class="context-rpg-dialogue" aria-live="polite" hidden>
+          <div class="context-rpg-portrait" aria-hidden="true">
+            <img id="contextRpgPortrait" alt="">
+          </div>
+          <div class="context-rpg-copy">
+            <div class="context-rpg-meta">
+              <span id="contextRpgIdentity" class="context-rpg-identity"><strong id="contextRpgRole">市民代表</strong><small id="contextRpgUnit">市民意見</small></span>
+              <b id="contextRpgProgress">1／1</b>
+            </div>
+            <h3 id="contextRpgTitle">城市近況</h3>
+            <div class="context-rpg-message">
+              <p id="contextRpgText">本季城市運作平穩。</p>
+              <div id="contextRpgLocations" class="context-rpg-locations" aria-label="影響地塊座標" hidden></div>
+            </div>
+            <div class="context-rpg-actions">
+              <button id="contextRpgSkip" type="button">略過</button>
+              <button id="contextRpgAction" type="button" hidden>定位災區</button>
+              <button id="contextRpgNext" class="is-arrow" type="button" aria-label="下一句" title="下一句"></button>
+            </div>
+          </div>
+        </section>
+        <div id="contextRpgStandby" class="context-rpg-standby">
+          <section id="seasonMissionPanel" class="context-season-missions" aria-label="本季短期任務" aria-live="polite" hidden></section>
+          <div id="contextRpgIdle" class="context-rpg-idle">
+            <span class="context-rpg-standby-icon" aria-hidden="true"></span>
+            <span><small>市政連線</small><strong>目前沒有新的通報</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="市長辦公室、秘書處與災害應變中心">
+        <button id="desktopRightSidebarToggle" class="desktop-sidebar-toggle desktop-sidebar-toggle-right" type="button" aria-expanded="true" aria-controls="desktopRightSidebarContent" aria-label="收合右側資訊欄" title="收合右側資訊欄"><span aria-hidden="true"></span></button>
+        <nav class="desktop-sidebar-rail desktop-sidebar-rail-right" aria-label="右側資訊快速入口">
+          <button type="button" data-desktop-panel="flow" aria-label="展開市長辦公室"><span class="workspace-nav-icon icon-flow" aria-hidden="true"></span><small>辦公室</small></button>
+          <button type="button" data-desktop-panel="secretariat" aria-label="展開秘書處"><span class="desktop-rail-icon icon-secretariat" aria-hidden="true"></span><small>秘書處</small></button>
+          <button type="button" data-desktop-panel="disaster" aria-label="展開災害應變中心"><span class="workspace-nav-icon icon-disaster" aria-hidden="true"></span><small>應變</small></button>
+        </nav>
+        <div id="desktopRightSidebarContent" class="desktop-sidebar-content desktop-right-sidebar-content">
+        <section class="right-zone right-flow-zone" data-workspace-panel="flow">
+          <section class="season-flow-control" aria-label="市長辦公室本季流程">
+          <header class="season-flow-heading">
+            <span class="right-bureau-heading"><strong class="bureau-title bureau-heading-surface bureau-title-with-meta"><span class="bureau-title-label">市長辦公室</span><small id="seasonPhaseHint" class="visually-hidden" aria-live="polite">請先觀察地圖並規劃城市。</small><button class="bureau-help-button" type="button" data-bureau-help="mayor" aria-label="查看市長辦公室職掌與目前階段" aria-describedby="metricHelpTooltip">?</button></strong></span>
+          </header>
+          <nav id="seasonPhaseNav" class="season-phase-nav" aria-label="本季流程">
+            <ol>
+              <li data-season-phase="event"><span>1</span><b>季初事件</b></li>
+              <li data-season-phase="planning"><span>2</span><b>城市規劃</b></li>
+              <li data-season-phase="response"><span>3</span><b>災害應變</b></li>
+              <li data-season-phase="settlement"><span>4</span><b>季末結算</b></li>
+            </ol>
+          </nav>
+          <section id="guidancePanel" class="guidance-panel" aria-labelledby="guidanceTitle" aria-live="polite" aria-hidden="true" hidden inert>
+            <header>
+              <span id="guidanceIcon" class="guidance-icon guidance-icon-flow" aria-hidden="true"></span>
+              <span class="guidance-heading"><small id="guidanceSource">市長行動指引</small><strong id="guidanceTitle">觀察城市並規劃本季行動</strong></span>
+              <button id="guidanceCollapse" type="button" aria-expanded="true" aria-controls="guidanceBody" aria-label="收合行動指引">⌃</button>
+            </header>
+            <div id="guidanceBody" class="guidance-body">
+              <p id="guidanceMeta"></p>
+              <button id="guidanceAction" class="guidance-action" type="button">前往</button>
+            </div>
+          </section>
+          <div class="turn-actions" aria-label="回合操作">
+            <button id="nextTurn" class="primary-action" type="button">下一季</button>
+          </div>
+        </section>
+        </section>
+        <section class="right-disaster-stack" data-workspace-panel="disaster">
+          <section id="municipalNoticePanel" class="context-dialogue-panel municipal-notice-panel right-zone" aria-label="秘書處市政通報" aria-live="polite">
+            <header class="context-dialogue-heading">
+              <span id="contextDialogueIcon" class="context-dialogue-icon context-dialogue-icon-flow" aria-hidden="true" hidden></span>
+              <span class="right-bureau-heading bureau-heading-surface context-bureau-heading"><strong class="right-bureau-name bureau-title">秘書處</strong><small id="contextDialogueTitle" aria-hidden="true" hidden>城市規劃</small><button class="bureau-help-button" type="button" data-bureau-help="secretariat" aria-label="查看秘書處職掌說明" aria-describedby="metricHelpTooltip">?</button><button id="contextDialogueToggle" type="button" aria-expanded="true" aria-controls="contextDialogueBody" aria-label="收合秘書處通報">⌃</button></span>
+            </header>
+            <div id="contextDialogueBody" class="context-dialogue-body">
+              <div id="contextPlainContent" class="context-plain-content">
+                <p id="contextDialogueText">請觀察地圖並安排本季行動。</p>
+                <div id="contextBuildingSummary" class="context-building-summary" role="group" aria-label="目前選取建築效果" hidden></div>
+                <div id="eventStatus" class="event-status">本季事件準備中…</div>
+              </div>
+              <section id="disasterReportPanel" class="disaster-report-panel" aria-labelledby="disasterReportTitle" aria-hidden="true" hidden>
+            <header>
+              <span class="disaster-report-mark" aria-hidden="true"><i></i></span>
+              <span class="disaster-report-heading"><small>災損報告</small><h2 id="disasterReportTitle">災情通報</h2></span>
+              <button id="disasterReportClose" type="button" aria-label="收起災損報告" title="收起災損報告">×</button>
+            </header>
+            <div class="disaster-report-tabs" role="tablist" aria-label="災損報告分類">
+              <button id="disasterReportCityTab" type="button" role="tab" aria-selected="true" aria-controls="disasterReportCityPanel" data-disaster-report-tab="city">城市損失</button>
+              <button id="disasterReportBuildingsTab" type="button" role="tab" aria-selected="false" aria-controls="disasterReportBuildingsPanel" data-disaster-report-tab="buildings" tabindex="-1">建築受損</button>
+            </div>
+            <div id="disasterReportCityPanel" class="disaster-report-tab-panel" role="tabpanel" aria-labelledby="disasterReportCityTab">
+              <div id="disasterReportBody" class="disaster-report-body"></div>
+              <div id="disasterReportBadges" class="disaster-report-badges"></div>
+              <blockquote id="disasterReportQuote" class="disaster-report-quote" hidden></blockquote>
+            </div>
+            <div id="disasterReportBuildingsPanel" class="disaster-report-tab-panel" role="tabpanel" aria-labelledby="disasterReportBuildingsTab" hidden>
+              <p id="disasterReportBuildingSummary" class="disaster-report-building-summary"></p>
+              <div id="disasterReportBuildingList" class="disaster-report-building-list"></div>
+            </div>
+            <footer><span id="disasterReportAdvisor">工務局</span><span class="disaster-report-actions"><button id="disasterLearningStart" type="button" hidden>查看市民回報</button><button id="disasterReportDismiss" type="button">收起報告並查看災區</button></span></footer>
+              </section>
+              <button id="disasterReportReopen" class="disaster-report-reopen" type="button" aria-controls="disasterReportPanel" hidden><span class="disaster-report-reopen-icon" aria-hidden="true"></span><span><small>本季災損</small><strong id="disasterReportReopenLabel">重新查看災損報告</strong></span><b>查看</b></button>
+              <details id="researchDataPanel" class="panel-block research-data-panel" open>
+                <summary title="展開或收合研究紀錄"><span>研究紀錄</span><span id="researchDataMeta" class="panel-summary-meta" aria-live="polite">尚未建立</span></summary>
+                <div class="research-data-content">
+                  <dl class="research-data-summary">
+                    <div><dt>學生代碼</dt><dd id="researchStudentCode">—</dd></div>
+                    <div><dt>有效時間</dt><dd id="researchEffectiveTime">00:00:00</dd></div>
+                    <div><dt>完成回合</dt><dd id="researchCompletedTurns">0／20</dd></div>
+                    <div><dt>風險開發</dt><dd id="researchRiskDevelopment">—</dd></div>
+                    <div><dt>防災規劃</dt><dd id="researchDisasterPlanning">—</dd></div>
+                  </dl>
+                  <button id="researchExport" class="research-export-button" type="button">匯出研究 CSV</button>
+                  <p id="researchDataNote" class="research-data-note">資料只保存在此瀏覽器與下載檔案，不會自動上傳。</p>
+                </div>
+              </details>
+              <details id="explorationHistoryPanel" class="panel-block exploration-history-panel" open>
+                <summary title="展開或收合探索歷程"><span>探索歷程</span><span id="explorationHistoryMeta" class="panel-summary-meta" aria-live="polite">尚無紀錄</span></summary>
+                <section class="exploration-metric-chart" aria-labelledby="explorationMetricChartTitle">
+                  <header><strong id="explorationMetricChartTitle">城市數值趨勢</strong><small>重大變化可查看關鍵操作</small></header>
+                  <div id="explorationMetricLegend" class="exploration-metric-legend" aria-label="城市數值圖例"></div>
+                  <div id="explorationMetricChartPlot" class="exploration-metric-chart-plot">
+                    <svg id="explorationMetricChart" role="img" aria-labelledby="explorationMetricChartTitle explorationMetricChartDescription"></svg>
+                    <div id="explorationMetricTooltip" class="exploration-metric-tooltip" role="tooltip" hidden></div>
+                  </div>
+                  <p id="explorationMetricChartDescription" class="visually-hidden">顯示任期中金幣、財政、人口、安全、生態值與滿意度的變化。</p>
+                </section>
+                <div class="exploration-history-filters" aria-label="探索歷程篩選">
+                  <label for="explorationHistoryYearFilter"><span>年份</span><select id="explorationHistoryYearFilter"><option value="all">全部年份</option><option value="1">第 1 年</option><option value="2">第 2 年</option><option value="3">第 3 年</option><option value="4">第 4 年</option><option value="5">第 5 年</option></select></label>
+                  <label for="explorationHistorySeasonFilter"><span>季節</span><select id="explorationHistorySeasonFilter"><option value="all">全部季節</option><option value="春">春</option><option value="夏">夏</option><option value="秋">秋</option><option value="冬">冬</option></select></label>
+                  <label for="explorationHistoryTypeFilter"><span>類型</span><select id="explorationHistoryTypeFilter"><option value="all">全部類型</option><option value="survey">探勘</option><option value="construction">建設工程</option><option value="event">季節事件</option><option value="disaster">災害應變</option><option value="mission">短期任務</option><option value="settlement">季末結算</option><option value="system">任期紀錄</option></select></label>
+                </div>
+                <p id="explorationHistoryFilterResult" class="exploration-history-filter-result" aria-live="polite"></p>
+                <div id="explorationHistoryList" class="exploration-history-list" aria-label="玩家探索歷程"></div>
+              </details>
+            </div>
+          </section>
+          <section class="right-zone right-stats-zone disaster-info-zone" aria-labelledby="disasterStatsTitle">
+            <header><span class="right-bureau-heading"><strong id="disasterStatsTitle" class="bureau-title bureau-heading-surface bureau-title-with-meta"><span class="bureau-title-label">災害應變中心</span><span id="disasterCount" class="visually-hidden" aria-live="polite">0 次</span><button class="bureau-help-button" type="button" data-bureau-help="disaster" aria-label="查看災害應變中心職掌與累計災害" aria-describedby="metricHelpTooltip">?</button></strong></span></header>
+            <div class="disaster-info-tabs" role="tablist" aria-label="災害資訊分類">
+              <button id="disasterInfoStatsTab" type="button" role="tab" aria-selected="true" aria-controls="disasterStatsPanel" data-disaster-info-tab="stats">災害統計</button>
+              <button id="disasterInfoHistoryTab" type="button" role="tab" aria-selected="false" aria-controls="disasterHistoryPanel" data-disaster-info-tab="history" tabindex="-1">災害紀錄</button>
+            </div>
+            <div id="disasterStatsPanel" class="disaster-info-tab-panel" role="tabpanel" aria-labelledby="disasterInfoStatsTab">
+              <div id="disasterStats" class="disaster-stats" aria-label="災害統計"></div>
+            </div>
+            <section id="disasterHistoryPanel" class="disaster-history-panel right-history-zone disaster-info-tab-panel" role="tabpanel" aria-labelledby="disasterInfoHistoryTab" hidden>
+              <div class="disaster-history-content">
+              <div class="disaster-history-filters" aria-label="災害紀錄篩選">
+                <label for="disasterYearFilter"><span>年份</span><select id="disasterYearFilter"><option value="all">全部年份</option></select></label>
+                <label for="disasterTypeFilter"><span>災害類型</span><select id="disasterTypeFilter"><option value="all">全部類型</option><option value="earthquake">地震</option><option value="typhoon">颱風</option><option value="rain">豪雨</option><option value="flood">洪水</option><option value="landslide">土石流</option><option value="rockfall">落石</option></select></label>
+              </div>
+              <p id="disasterFilterResult" class="disaster-filter-result" aria-live="polite"></p>
+              <div id="disasterHistory" class="disaster-history">尚無災害紀錄。</div>
+              </div>
+            </section>
+          </section>
+        </section>
+
+        <aside id="municipalInfoDrawer" class="municipal-info-drawer" aria-label="市政資訊" aria-hidden="true" hidden>
+          <header>
+            <span><small>市政資料櫃</small><strong>結算與維護</strong></span>
+            <button id="municipalInfoClose" type="button" aria-label="關閉市政資訊">×</button>
+          </header>
+          <div class="municipal-info-content">
+            <div id="seasonRiskStatus" class="season-risk-status">季節風險載入中…</div>
+            <section id="majorPressurePanel" class="major-pressure-panel" aria-live="polite" hidden>
+              <div><strong>重大災害警戒</strong><span id="majorPressureLabel">平穩</span></div>
+              <div class="major-pressure-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="majorPressureBar"></i></div>
+              <small id="majorPressureValue">0／100</small>
+            </section>
+            <div class="panel-visibility-controls" aria-label="資訊面板顯示控制">
+              <button id="expandAllPanels" type="button" aria-controls="turnReportPanel maintenancePanel">全部展開</button>
+              <button id="collapseAllPanels" type="button" aria-controls="turnReportPanel maintenancePanel">全部收合</button>
+            </div>
+            <details id="turnReportPanel" class="panel-block turn-report-panel" open>
+              <summary title="展開或收合上季結算"><span>上季結算</span><span id="turnReportNetChange" class="panel-summary-meta" aria-live="polite">尚無結算</span></summary>
+              <div class="turn-report-tabs" role="tablist" aria-label="結算摘要分類">
+                <button id="turnReportMetricsTab" type="button" role="tab" aria-selected="true" aria-controls="turnReport" data-report-tab="metrics">數值變化</button>
+                <button id="turnReportSatisfactionTab" type="button" role="tab" aria-selected="false" aria-controls="satisfactionReport" data-report-tab="satisfaction" tabindex="-1">滿意度原因</button>
+              </div>
+              <div id="turnReport" class="turn-report" role="tabpanel" aria-labelledby="turnReportMetricsTab" aria-live="polite">尚未進行季節結算。</div>
+              <div id="satisfactionReport" class="turn-report satisfaction-report" role="tabpanel" aria-labelledby="turnReportSatisfactionTab" aria-live="polite" hidden>尚未進行季節結算。</div>
+            </details>
+            <details id="maintenancePanel" class="panel-block maintenance-panel" open>
+              <summary class="maintenance-heading" title="展開或收合維護費明細">
+                <span class="maintenance-title">維護費明細</span>
+                <span class="maintenance-total"><span class="metric-icon coin-icon" aria-hidden="true">$</span><strong id="maintenanceTotal" aria-live="polite">0</strong><small>／季</small></span>
+              </summary>
+              <div class="maintenance-content">
+                <p id="maintenanceMeta" class="maintenance-meta">尚無防災設施。</p>
+                <div id="maintenanceWarning" class="maintenance-warning" role="alert" hidden></div>
+                <div id="maintenancePreview" class="maintenance-preview" aria-live="polite" hidden></div>
+                <div id="maintenanceGroups" class="maintenance-groups" aria-label="依設施種類彙整"></div>
+                <div id="maintenanceList" class="maintenance-list" aria-label="防災設施維護費項目"></div>
+                <p class="maintenance-note">全城市加總後四捨五入扣款；同類設施相鄰會提高費用。</p>
+              </div>
+            </details>
+          </div>
+        </aside>
+        </div>
+      </aside>
+
+      <button id="workspaceBackdrop" class="workspace-backdrop" type="button" aria-label="關閉操作面板" hidden></button>
+      <nav class="workspace-mobile-nav" aria-label="市政操作面板">
+        <button type="button" data-workspace-toggle="works" aria-expanded="false" aria-label="工務局"><span class="workspace-nav-icon icon-works" aria-hidden="true"></span>工務局</button>
+        <button type="button" data-workspace-toggle="development" aria-expanded="false" aria-label="都市發展局"><span class="workspace-nav-icon icon-development" aria-hidden="true"></span>都發局</button>
+        <button type="button" data-workspace-toggle="flow" aria-expanded="false" aria-label="市長辦公室"><span class="workspace-nav-icon icon-flow" aria-hidden="true"></span>流程</button>
+        <button type="button" data-workspace-toggle="disaster" aria-expanded="false" aria-label="秘書處與災害應變中心"><span class="workspace-nav-icon icon-disaster" aria-hidden="true"></span>災害</button>
+      </nav>
+    </section>
+  </main>
+
+  <dialog id="researchStartDialog" class="research-start-dialog" aria-labelledby="researchStartTitle">
+    <form id="researchStartForm" method="dialog" novalidate>
+      <h2 id="researchStartTitle">建立學生遊戲紀錄</h2>
+      <p id="researchStartDescription">請輸入教師提供的學生代碼。系統不需要姓名，資料只會保存在本機。</p>
+      <label for="researchStudentCodeInput">學生代碼</label>
+      <input id="researchStudentCodeInput" name="studentCode" type="text" minlength="2" maxlength="20" pattern="[A-Za-z0-9_-]{2,20}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="researchStudentCodeHint researchStudentCodeError" required>
+      <small id="researchStudentCodeHint">限 2～20 碼英文字母、數字、連字號或底線。</small>
+      <p id="researchStudentCodeError" class="research-start-error" role="alert" hidden>請輸入有效的學生代碼。</p>
+      <button id="researchStartConfirm" class="primary-action" type="submit">開始新局</button>
+    </form>
+  </dialog>
+
+  <dialog id="messageDialog">
+    <aside id="dialogAdvisor" class="dialog-advisor" hidden aria-hidden="true">
+      <img id="dialogAdvisorPrevious" class="dialog-advisor-previous" alt="">
+      <img id="dialogAdvisorImage" alt="">
+      <span id="dialogAdvisorRole">地質顧問</span>
+    </aside>
+    <h2 id="dialogTitle">訊息</h2>
+    <div id="dialogBody" class="dialog-body"></div>
+    <blockquote id="dialogAdvisorQuote" class="dialog-advisor-quote" hidden></blockquote>
+    <form id="dialogActions" method="dialog">
+      <button id="dialogExportResearch" class="secondary-dialog-button" type="button" hidden>匯出研究 CSV</button>
+      <button id="dialogCancel" class="secondary-dialog-button" value="cancel" hidden>取消</button>
+      <button id="dialogOk" value="ok">確認</button>
+      <button id="dialogConfirmDemolish" class="danger-dialog-button" type="button" hidden>確認拆除</button>
+      <button id="dialogConfirmCleanup" class="danger-dialog-button" type="button" hidden>確認清理</button>
+      <button id="dialogConfirmUpgrade" class="primary-dialog-button" type="button" hidden>確認升級</button>
+    </form>
+  </dialog>
+
+  <div id="eventOverlay" class="event-overlay" aria-hidden="true">
+    <section id="eventCard" class="event-card" role="status" aria-live="polite">
+      <div class="event-card-main">
+        <aside class="event-advisor" aria-hidden="true">
+          <img id="eventAdvisorImage" alt="">
+          <span class="event-advisor-identity"><strong id="eventAdvisorRole">市政顧問</strong><small id="eventAdvisorUnit" hidden></small></span>
+        </aside>
+        <div class="event-copy-summary">
+          <span id="eventKicker">市政速報</span>
+          <h2 id="eventTitle">本季事件</h2>
+          <p id="eventText"></p>
+          <p id="eventTriggerCondition" class="event-trigger-condition" hidden></p>
+          <p id="eventAppliedResult" class="event-applied-result" hidden></p>
+          <div id="eventAffectedBuildings" class="event-affected-buildings" aria-label="受影響建築" hidden></div>
+          <blockquote id="eventAdvisorQuote" class="event-advisor-quote"></blockquote>
+        </div>
+      </div>
+      <div class="event-copy">
+        <div id="eventResponseChoices" class="response-choice-list" role="radiogroup" aria-label="選擇應對方案" hidden></div>
+        <button id="eventConfirm" type="button">確認</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="storyOverlay" class="story-overlay" aria-hidden="true">
+    <section id="storyCard" class="story-card" role="dialog" aria-modal="true" aria-labelledby="storyTitle" aria-describedby="storyText">
+      <header class="story-header">
+        <span id="storyChapter">新市長上任</span>
+        <span id="storyProgress" aria-live="polite">1／4</span>
+      </header>
+      <div class="story-scene">
+        <div id="storyPortrait" class="story-portrait" aria-hidden="true">
+          <img id="storyPortraitPrevious" class="story-portrait-previous" alt="">
+          <img id="storyPortraitImage" alt="">
+        </div>
+        <div class="story-dialogue">
+          <span id="storyRole">市民代表</span>
+          <h2 id="storyTitle">接手這座城市</h2>
+          <p id="storyText"></p>
+        </div>
+      </div>
+      <div id="storyChoices" class="story-choices" aria-label="故事選擇" hidden></div>
+      <footer class="story-actions">
+        <button id="storyContinue" type="button">繼續</button>
+      </footer>
+    </section>
+  </div>
+
+  <div id="seasonTransition" class="season-transition" aria-hidden="true">
+    <div class="season-transition-weather" aria-hidden="true">
+      <i style="--i: 0"></i><i style="--i: 1"></i><i style="--i: 2"></i><i style="--i: 3"></i>
+      <i style="--i: 4"></i><i style="--i: 5"></i><i style="--i: 6"></i><i style="--i: 7"></i>
+      <i style="--i: 8"></i><i style="--i: 9"></i><i style="--i: 10"></i><i style="--i: 11"></i>
+    </div>
+    <section class="season-transition-content" role="status" aria-live="polite">
+      <span id="seasonTransitionIcon" class="metric-icon simple-icon season-icon season-icon-spring" aria-hidden="true"><span class="icon-glyph"></span></span>
+      <span class="season-transition-kicker">季節交替</span>
+      <strong id="seasonTransitionTitle">第 1 年｜春</strong>
+      <p id="seasonTransitionClimate">梅雨季：豪雨與土石流風險增加</p>
+    </section>
+  </div>
+
+  <div id="buildTooltip" class="build-tooltip" aria-hidden="true"></div>
+  <div id="metricHelpTooltip" class="metric-help-tooltip" role="tooltip" aria-hidden="true"></div>
+  <div id="actionToast" class="action-toast" role="status" aria-live="polite" aria-hidden="true">
+    <span id="actionToastIcon" class="action-toast-icon" aria-hidden="true"><img id="actionToastImage" alt=""></span>
+    <span id="actionToastText"></span>
+  </div>
+
+  <audio id="backgroundMusic" loop preload="none" aria-hidden="true"></audio>
+
+  <script src="./game-rules.js?v=20261030-dead-code-cleanup-088"></script>
+  <script src="./research-metrics.js?v=20261117-disaster-learning-typhoon-097"></script>
+  <script src="./app.js?v=20261117-disaster-learning-typhoon-097"></script>
+</body>
+</html>
